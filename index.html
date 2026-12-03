@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intercambio Navideño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* Layout: una columna de tarjetas tipo etiqueta de regalo (borde punteado como costura) sobre una noche de pino, con foco de luces arriba y nieve cayendo. */
+:root {
+  --night: #0d261e;
+  --pine: #15382b;
+  --pine-hi: #1f4d3b;
+  --cream: #fbf2e1;
+  --cream-soft: #eadfc6;
+  --paper: #f4e6c9;
+  --ink: #2b1d17;
+  --ink-soft: #66503f;
+  --line: #d9c7a0;
+  --red: #c42d3f;
+  --red-deep: #9b1d2e;
+  --gold: #f3c969;
+  --gold-deep: #9a6d12;
+  --ok: #2e7a4d;
+  --warn: #a8470f;
+  --font-display: "Mountains of Christmas", "Segoe Print", "Bradley Hand", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--night);
+  background-image: radial-gradient(1100px 520px at 50% -8%, var(--pine-hi), var(--pine) 48%, var(--night) 100%);
+  background-repeat: no-repeat;
+  color: var(--cream);
+  font: 400 16px/1.55 var(--font-body);
+}
+button, input { font-family: inherit; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.top, main, footer { position: relative; z-index: 1; }
+.wrap {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lights { height: 64px; overflow: hidden; }
+.lights svg { display: block; }
+.bulb { animation: tw 2.4s ease-in-out infinite; }
+@keyframes tw { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+.top .wrap { padding-block: 6px 22px; }
+.kicker { margin: 0 0 6px; color: var(--gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 12vw, 4.2rem); line-height: 1; margin: 0 0 12px; text-wrap: balance; }
+h1 .gold { color: var(--gold); }
+.lede { max-width: 52ch; margin: 0 0 18px; color: var(--cream-soft); }
+.how { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.how li { min-width: 0; padding: 12px 14px; border: 1px solid rgba(243, 201, 105, .3); border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.how strong { display: block; color: var(--gold); font-size: 1rem; }
+.how span { color: var(--cream-soft); font-size: .92rem; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(243, 201, 105, .4); background: rgba(0, 0, 0, .25); color: var(--cream); font-weight: 700; font-size: .9rem; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex: none; }
+.pill.ok::before { background: #5fd08a; }
+.pill.warn::before { background: #ff8a65; }
+
+main.wrap { display: grid; gap: 18px; padding-block: 8px 36px; }
+main.wrap > * { min-width: 0; }
+.card { position: relative; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 24px 22px 26px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); color-scheme: light; }
+.card::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed var(--line); border-radius: 9px; pointer-events: none; }
+.card h2 { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.1; margin: 0 0 6px; color: var(--red-deep); text-wrap: balance; }
+.hint { margin: 0 0 16px; color: var(--ink-soft); font-size: .95rem; }
+.eyebrow { margin: 0; font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.giftee { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 10vw, 3.2rem); line-height: 1.05; color: var(--red-deep); margin: 0 0 14px; overflow-wrap: anywhere; }
+
+form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+label { font-weight: 800; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+input { width: 100%; min-width: 0; font-size: 1rem; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fffaf0; color: var(--ink); }
+input::placeholder { color: #9a8670; }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+fieldset.wish { min-width: 0; margin: 0; border: 0; padding: 14px; border-radius: 10px; background: var(--paper); display: grid; gap: 10px; }
+fieldset.wish legend { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--red-deep); padding: 0 6px; }
+
+.btn { font-weight: 800; font-size: 1rem; padding: 12px 20px; min-height: 46px; border-radius: 999px; border: 2px solid var(--red); background: var(--red); color: var(--cream); cursor: pointer; justify-self: start; }
+.btn:hover { background: var(--red-deep); border-color: var(--red-deep); }
+.btn.ghost { background: transparent; color: var(--red-deep); border-color: var(--red-deep); }
+.btn.ghost:hover { background: var(--paper); }
+.btn.small { padding: 6px 14px; min-height: 36px; font-size: .85rem; }
+.btn.armed { background: var(--warn); border-color: var(--warn); color: var(--cream); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.msg { margin: 0; min-height: 1.4em; font-weight: 700; font-size: .95rem; }
+.msg.err { color: var(--red-deep); }
+.msg.ok { color: var(--ok); }
+.notice { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #fde7d6; color: var(--warn); font-weight: 700; font-size: .92rem; }
+
+.ideas { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.ideas li { padding: 12px 14px; background: var(--paper); border-radius: 10px; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.ideas strong::before { content: "★ "; color: var(--gold-deep); }
+.ideas .note { color: var(--ink-soft); font-size: .92rem; }
+
+.chips { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; gap: 6px; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 700; overflow-wrap: anywhere; }
+.chip.done::before { content: "✓"; color: var(--ok); }
+.chip.pending::before { content: "…"; color: var(--warn); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.row:last-of-type { border-bottom: 0; }
+.rname { font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.stack { display: grid; gap: 12px; }
+footer p { margin: 0; padding-block: 4px 40px; text-align: center; color: var(--cream-soft); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+.adminlink { background: none; border: 0; color: var(--cream-soft); text-decoration: underline; cursor: pointer; font-size: .85rem; padding: 8px; }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" id="countdown">Nochebuena</p>
+    <h1>Intercambio <span class="gold">Navideño</span></h1>
+    <p class="lede">Anota tu nombre, escribe 3 ideas de regalo y espera el sorteo. Al final, cada quien descubre a quién le toca sorprender.</p>
+    <ul class="how">
+      <li><strong>Entre $400 y $500</strong><span>Es el tope de cada regalo, en pesos.</span></li>
+      <li><strong>Tres opciones</strong><span>Cada quien escribe 3 cosas que le gustaría recibir.</span></li>
+      <li><strong>Todo en secreto</strong><span>Solo quien te toque ve tus ideas. Nadie sabe quién te regala.</span></li>
+    </ul>
+    <div class="pill" id="status" role="status">Conectando con la familia…</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="c-auth" aria-labelledby="t-auth"></section>
+  <section class="card" id="c-wishes" hidden></section>
+  <section class="card" id="c-secret"></section>
+  <section class="card" id="c-family"></section>
+  <section class="card" id="c-owner" hidden></section>
+</main>
+
+<section class="wrap" id="c-adminbox" style="padding-bottom:12px"></section>
+<footer class="wrap"><p>Que esta Navidad sea de las buenas.</p></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var BUDGET = "$400 y $500 pesos";
+  var state = {
+    db: null, auth: null, showAdmin: false, user: null, isOwner: false, canWrite: null, noDb: false, failed: false,
+    players: {}, wishes: {}, draw: null,
+    loaded: { p: false, w: false, d: false },
+    sess: null, revealed: false, dirty: false, busy: false, armed: null, ownerMsg: null
+  };
+
+  /* ---------- helpers ---------- */
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (k === "class") e.className = v;
+        else if (k === "text") e.textContent = v;
+        else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+        else if (v === true) e.setAttribute(k, "");
+        else if (v !== false && v != null) e.setAttribute(k, v);
+      });
+    }
+    var kids = Array.prototype.slice.call(arguments, 2);
+    [].concat.apply([], kids).forEach(function (c) {
+      if (c == null || c === false) return;
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+    return e;
+  }
+  function say(el, t, c) { if (!el) return; el.textContent = t; el.className = "msg " + (c || ""); }
+  function hash(str) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761);
+      h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function pinHash(id, pin) { return hash("navidad|" + id + "|" + pin); }
+  function slug(n) {
+    return n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  }
+  function rnd(n) {
+    try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+    catch (e) { return Math.floor(Math.random() * n); }
+  }
+  function loadSess() {
+    try {
+      var s = JSON.parse(localStorage.getItem("navidad-sesion") || "null");
+      if (s && typeof s.id === "string" && typeof s.name === "string" && typeof s.h === "string") return s;
+    } catch (e) {}
+    return null;
+  }
+  function saveSess(s) {
+    try { if (s) localStorage.setItem("navidad-sesion", JSON.stringify(s)); else localStorage.removeItem("navidad-sesion"); } catch (e) {}
+  }
+  function errText(e) {
+    var c = e && e.code;
+    if (c === "permission-denied") return "No tienes permiso para hacer eso.";
+    if (c === "resource-exhausted") return "Hay demasiadas peticiones. Intenta en un momento.";
+    return "No se pudo guardar. Revisa tu internet e intenta de nuevo.";
+  }
+  function hasList(id) {
+    var w = state.wishes[id];
+    return !!(w && Array.isArray(w.items) && w.items.length === 3 && w.items.every(function (x) { return x && x.text; }));
+  }
+  function sortedIds() {
+    return Object.keys(state.players).sort(function (a, b) {
+      return String(state.players[a].name).localeCompare(String(state.players[b].name), "es");
+    });
+  }
+  function drawDone() { return !!(state.draw && state.draw.pairs); }
+
+  /* ---------- decor ---------- */
+  function countdown() {
+    var n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    var d = Math.round((new Date(n.getFullYear(), 11, 24) - today) / 864e5);
+    var t = d > 1 ? "Faltan " + d + " días para Nochebuena" : d === 1 ? "Mañana es Nochebuena" : d === 0 ? "Hoy es Nochebuena" : "Feliz Navidad";
+    $("countdown").textContent = t;
+  }
+  function lights() {
+    var el = $("lights"), W = Math.max(el.clientWidth, 320), N = Math.round(W / 38);
+    var cols = ["#c42d3f", "#f3c969", "#2e9a5f", "#fbf2e1"];
+    var s = '<svg viewBox="0 0 ' + W + ' 64" width="' + W + '" height="64">';
+    s += '<path d="M0 4 Q' + (W / 2) + ' 44 ' + W + ' 4" fill="none" stroke="#071611" stroke-width="2"/>';
+    for (var i = 0; i < N; i++) {
+      var t = (i + .5) / N, px = t * W, py = Math.pow(1 - t, 2) * 4 + 2 * (1 - t) * t * 44 + t * t * 4;
+      s += '<g class="bulb" style="animation-delay:' + ((i % 5) * 0.45) + 's"><rect x="' + (px - 2.5) + '" y="' + py + '" width="5" height="6" fill="#071611"/><ellipse cx="' + px + '" cy="' + (py + 13) + '" rx="5.5" ry="8" fill="' + cols[i % 4] + '"/></g>';
+    }
+    el.innerHTML = s + "</svg>";
+  }
+  function snow() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = $("snow"), x = c.getContext("2d"), W = 0, H = 0, fl = [];
+    function mk(r) { return { x: Math.random() * W, y: r ? Math.random() * H : -8, r: Math.random() * 2.2 + .8, v: Math.random() * .7 + .3, s: Math.random() * 6.28 }; }
+    function size() {
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(Math.min(70, W / 10));
+      while (fl.length < n) fl.push(mk(true));
+      fl.length = n;
+    }
+    function tick() {
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = "rgba(255,255,255,.8)";
+      fl.forEach(function (f) {
+        f.y += f.v; f.s += .01; f.x += Math.sin(f.s) * .4;
+        if (f.y > H + 8) { var n = mk(false); f.x = n.x; f.y = n.y; f.r = n.r; f.v = n.v; }
+        x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    size(); window.addEventListener("resize", size); tick();
+  }
+
+  /* ---------- render ---------- */
+  function renderStatus() {
+    var el = $("status"), t, cls = "";
+    if (state.noDb) { t = "Falta configurar la base de datos (archivo firebase-config.js)."; cls = "warn"; }
+    else if (state.failed) { t = "No se pudo conectar todavía. Revisa tu internet."; cls = "warn"; }
+    else if (!(state.loaded.p && state.loaded.d)) { t = "Conectando con la familia…"; }
+    else {
+      var n = Object.keys(state.players).length;
+      if (drawDone()) { t = "Sorteo realizado · " + n + (n === 1 ? " persona" : " personas"); cls = "ok"; }
+      else t = "Sorteo pendiente · " + n + (n === 1 ? " persona anotada" : " personas anotadas");
+    }
+    el.className = "pill " + cls; el.textContent = t;
+  }
+
+  function renderAuth() {
+    var box = $("c-auth");
+    var prevName = $("in-name") ? $("in-name").value : "", prevPin = $("in-pin") ? $("in-pin").value : "";
+    box.replaceChildren();
+    if (state.sess) {
+      box.append(
+        h("h2", { id: "t-auth", text: "Hola, " + state.sess.name }),
+        h("p", { class: "hint", text: "Ya estás dentro. Tu lista y tu amigo secreto están aquí abajo." }),
+        h("button", { class: "btn ghost", type: "button", text: "Salir", onclick: logout })
+      );
+      return;
+    }
+    box.append(
+      h("h2", { id: "t-auth", text: "Entra con tu nombre" }),
+      h("p", { class: "hint", text: "Si es tu primera vez, se crea tu lugar en la lista. Si ya te anotaste, usa el mismo nombre y PIN." }),
+      state.canWrite === false ? h("p", { class: "notice", text: "Tu acceso a esta página es de solo lectura, así que no podrás anotarte. Pide a quien armó la rifa que te la comparta como colaborador." }) : null,
+      h("form", { id: "f-login", novalidate: true, onsubmit: onLogin },
+        h("div", { class: "field" }, h("label", { for: "in-name", text: "Tu nombre" }),
+          h("input", { id: "in-name", type: "text", autocomplete: "given-name", maxlength: 30, placeholder: "Ej. Mamá Lupita" })),
+        h("div", { class: "field" }, h("label", { for: "in-pin", text: "PIN de 4 números" }),
+          h("input", { id: "in-pin", type: "password", inputmode: "numeric", maxlength: 4, autocomplete: "off", placeholder: "••••" })),
+        h("button", { class: "btn", type: "submit", id: "b-login", text: "Entrar" }),
+        h("p", { id: "m-login", class: "msg", "aria-live": "polite" })
+      )
+    );
+    $("in-name").value = prevName; $("in-pin").value = prevPin;
+  }
+
+  function renderWishes() {
+    var box = $("c-wishes");
+    if (!state.sess) { box.hidden = true; box.replaceChildren(); box.dataset.for = ""; return; }
+    box.hidden = false;
+    if (box.dataset.for !== state.sess.id) {
+      var ph = ["Ej. Audífonos inalámbricos", "Ej. Suéter de lana, talla M", "Ej. Set de té con taza"];
+      box.replaceChildren(
+        h("h2", { text: "Mis 3 opciones de regalo" }),
+        h("p", { class: "hint", text: "Escribe tres cosas que te gustaría recibir, de entre " + BUDGET + " cada una. Solo la persona que te toque podrá leerlas." }),
+        h("form", { id: "f-wishes", novalidate: true, onsubmit: onSaveWishes, oninput: function () { state.dirty = true; } },
+          [0, 1, 2].map(function (i) {
+            return h("fieldset", { class: "wish" },
+              h("legend", { text: "Opción " + (i + 1) }),
+              h("div", { class: "field" }, h("label", { for: "w-t-" + i, text: "¿Qué te gustaría?" }),
+                h("input", { id: "w-t-" + i, type: "text", maxlength: 80, placeholder: ph[i] })),
+              h("div", { class: "field" }, h("label", { for: "w-n-" + i, text: "Detalles (opcional)" }),
+                h("input", { id: "w-n-" + i, type: "text", maxlength: 140, placeholder: "Color, talla, tienda o link" })));
+          }),
+          h("button", { class: "btn", type: "submit", id: "b-wishes", text: "Guardar mis 3 opciones" }),
+          h("p", { id: "m-wishes", class: "msg", "aria-live": "polite" })
+        )
+      );
+      box.dataset.for = state.sess.id; state.dirty = false;
+    }
+    fillWishes();
+  }
+  function fillWishes() {
+    if (!state.sess || state.dirty || !$("w-t-0")) return;
+    var w = state.wishes[state.sess.id], items = (w && w.items) || [];
+    for (var i = 0; i < 3; i++) {
+      $("w-t-" + i).value = (items[i] && items[i].text) || "";
+      $("w-n-" + i).value = (items[i] && items[i].note) || "";
+    }
+  }
+
+  function renderSecret() {
+    var box = $("c-secret");
+    box.replaceChildren(h("h2", { text: "Mi amigo secreto" }));
+    if (!state.sess) { box.append(h("p", { class: "hint", text: "Entra con tu nombre para ver a quién le regalas cuando se haga el sorteo." })); return; }
+    if (!state.loaded.d) { box.append(h("p", { class: "hint", text: "Cargando el sorteo…" })); return; }
+    if (!drawDone()) { box.append(h("p", { class: "hint", text: "El sorteo todavía no se hace. Cuando el organizador lo haga, aquí aparece a quién le toca tu regalo. Nadie sabrá quién te regala a ti." })); return; }
+    var to = state.draw.pairs[state.sess.id];
+    if (!to) { box.append(h("p", { class: "hint", text: "El sorteo se hizo antes de que te anotaras. Avisa al organizador para que lo repita." })); return; }
+    if (!state.revealed) {
+      box.append(
+        h("p", { class: "hint", text: "Ya se hizo el sorteo. Antes de abrir, revisa que nadie mire tu pantalla." }),
+        h("button", { class: "btn", type: "button", text: "Descubrir a quién le regalo", onclick: function () { state.revealed = true; renderSecret(); } })
+      );
+      return;
+    }
+    var p = state.players[to], w = state.wishes[to];
+    box.append(h("p", { class: "eyebrow", text: "Te tocó regalarle a" }), h("p", { class: "giftee", text: p ? p.name : "Alguien que ya no está en la lista" }));
+    if (w && w.items && w.items.length) {
+      box.append(h("ul", { class: "ideas" }, w.items.filter(function (x) { return x && x.text; }).map(function (x) {
+        return h("li", null, h("strong", { text: x.text }), x.note ? h("span", { class: "note", text: x.note }) : null);
+      })));
+    } else {
+      box.append(h("p", { class: "hint", text: "Todavía no escribe sus opciones. Vuelve más tarde." }));
+    }
+    box.append(
+      h("p", { class: "hint", text: "Presupuesto: entre " + BUDGET + "." }),
+      h("button", { class: "btn ghost", type: "button", text: "Ocultar", onclick: function () { state.revealed = false; renderSecret(); } })
+    );
+  }
+
+  function renderFamily() {
+    var box = $("c-family"), ids = sortedIds();
+    box.replaceChildren(h("h2", { text: "Quiénes participan" }));
+    if (!ids.length) {
+      box.append(h("p", { class: "hint", text: "Todavía nadie se anota. Escribe tu nombre arriba y sé la primera persona de la lista." }));
+      return;
+    }
+    box.append(
+      h("ul", { class: "chips" }, ids.map(function (id) {
+        return h("li", { class: "chip " + (hasList(id) ? "done" : "pending"), text: state.players[id].name });
+      })),
+      h("p", { class: "hint", text: "La palomita significa que ya escribió sus 3 opciones." })
+    );
+  }
+
+  function armBtn(key, label, cls, fn) {
+    var armed = state.armed === key;
+    return h("button", {
+      type: "button", class: "btn " + cls + (armed ? " armed" : ""), text: armed ? "¿Seguro? Toca otra vez" : label,
+      onclick: function () {
+        if (state.busy) return;
+        if (!armed) {
+          state.armed = key; renderOwner();
+          setTimeout(function () { if (state.armed === key) { state.armed = null; renderOwner(); } }, 5000);
+        } else { state.armed = null; fn(); }
+      }
+    });
+  }
+  async function act(fn, okMsg) {
+    state.busy = true; state.ownerMsg = { t: "Un momento…", c: "" }; renderOwner();
+    try { await fn(); state.ownerMsg = { t: okMsg, c: "ok" }; }
+    catch (e) { state.ownerMsg = { t: errText(e), c: "err" }; }
+    finally { state.busy = false; renderOwner(); }
+  }
+  async function doDraw() {
+    var o = Object.keys(state.players);
+    for (var i = o.length - 1; i > 0; i--) { var j = rnd(i + 1), t = o[i]; o[i] = o[j]; o[j] = t; }
+    var pairs = {};
+    o.forEach(function (id, k) { pairs[id] = o[(k + 1) % o.length]; });
+    await state.db.doc("draw/main").set({ pairs: pairs, n: o.length, at: Date.now() });
+  }
+  function renderOwner() {
+    var box = $("c-owner");
+    if (!state.isOwner || !state.db) { box.hidden = true; return; }
+    box.hidden = false;
+    var ids = sortedIds(), n = ids.length, ready = ids.filter(hasList).length, done = drawDone();
+    box.replaceChildren(
+      h("h2", { text: "Panel del organizador" }),
+      h("p", { class: "hint", text: n + (n === 1 ? " persona anotada" : " personas anotadas") + " · " + ready + " con sus 3 opciones listas." })
+    );
+    if (done) {
+      var when = new Date(state.draw.at || Date.now()).toLocaleString("es-MX", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+      box.append(
+        h("p", { class: "hint", text: "El sorteo se hizo el " + when + ". Esta pantalla no muestra quién le regala a quién." }),
+        armBtn("reset", "Reiniciar el sorteo", "ghost", function () {
+          act(function () { return state.db.doc("draw/main").delete(); }, "Sorteo reiniciado. Ya se puede volver a sortear.");
+        })
+      );
+    } else {
+      var why = "";
+      if (n < 3) why = "Se necesitan al menos 3 personas para sortear.";
+      else if (ready < n) why = "Faltan las 3 opciones de: " + ids.filter(function (i) { return !hasList(i); }).map(function (i) { return state.players[i].name; }).join(", ") + ".";
+      if (why) box.append(h("p", { class: "hint", text: why }), h("button", { class: "btn", type: "button", disabled: true, text: "Hacer el sorteo" }));
+      else box.append(
+        h("p", { class: "hint", text: "Al sortear, nadie más podrá anotarse hasta que reinicies el sorteo." }),
+        armBtn("draw", "Hacer el sorteo", "", function () { act(doDraw, "Sorteo hecho. Cada quien ya puede descubrir a quién le regala."); })
+      );
+    }
+    if (n) {
+      var list = h("div", { class: "stack" });
+      ids.forEach(function (id) {
+        var acts = h("div", { class: "acts" },
+          armBtn("pin:" + id, "Restablecer PIN", "ghost small", function () {
+            act(function () { return state.db.doc("players/" + id).update({ pin: null }); }, "PIN restablecido. La persona elige uno nuevo al entrar.");
+          }),
+          done ? null : armBtn("del:" + id, "Quitar", "ghost small", function () {
+            act(async function () { await state.db.doc("players/" + id).delete(); await state.db.doc("wishes/" + id).delete(); }, "Quitado de la lista.");
+          })
+        );
+        list.append(h("div", { class: "row" }, h("span", { class: "rname", text: state.players[id].name }), acts));
+      });
+      box.append(h("div", { style: "margin-top:16px" }, list));
+    }
+    box.append(h("p", { class: "msg " + (state.ownerMsg ? state.ownerMsg.c : ""), "aria-live": "polite", text: state.ownerMsg ? state.ownerMsg.t : "" }));
+  }
+
+  function renderAll() { renderStatus(); renderAuth(); renderWishes(); renderSecret(); renderFamily(); renderOwner(); }
+
+  /* ---------- actions ---------- */
+  function startSession(s) { state.sess = s; saveSess(s); state.revealed = false; state.dirty = false; renderAll(); }
+  function logout() { state.sess = null; saveSess(null); state.revealed = false; renderAll(); }
+
+  async function onLogin(ev) {
+    ev.preventDefault();
+    if (state.busy) return;
+    var m = $("m-login"), name = $("in-name").value.trim().replace(/\s+/g, " "), pin = $("in-pin").value.trim(), id = slug(name);
+    if (name.length < 2 || !id) return say(m, "Escribe tu nombre (mínimo 2 letras).", "err");
+    if (!/^\d{4}$/.test(pin)) return say(m, "El PIN son 4 números.", "err");
+    if (!state.db) return say(m, "Todavía no hay conexión con la lista. Espera unos segundos.", "err");
+    state.busy = true; $("b-login").disabled = true; say(m, "Entrando…", "");
+    try {
+      var ref = state.db.doc("players/" + id), snap = await ref.get(), ph = pinHash(id, pin);
+      if (snap.exists) {
+        var d = snap.data();
+        if (d.pin && d.pin !== ph) { say(m, "Ese nombre ya está en la lista con otro PIN. Revisa tu PIN o pídele al organizador que lo restablezca.", "err"); return; }
+        if (!d.pin) await ref.update({ pin: ph });
+        startSession({ id: id, name: d.name || name, h: ph });
+      } else {
+        if (drawDone()) { say(m, "El sorteo ya se hizo. Pide al organizador que lo reinicie para sumarte.", "err"); return; }
+        await ref.set({ name: name, pin: ph, createdAt: Date.now() });
+        startSession({ id: id, name: name, h: ph });
+      }
+    } catch (e) { say(m, errText(e), "err"); }
+    finally { state.busy = false; var b = $("b-login"); if (b) b.disabled = false; }
+  }
+
+  async function onSaveWishes(ev) {
+    ev.preventDefault();
+    if (state.busy || !state.sess) return;
+    var m = $("m-wishes");
+    var items = [0, 1, 2].map(function (i) { return { text: $("w-t-" + i).value.trim(), note: $("w-n-" + i).value.trim() }; });
+    if (items.some(function (x) { return !x.text; })) return say(m, "Escribe las 3 opciones para guardar.", "err");
+    if (!state.db) return say(m, "Todavía no hay conexión con la lista.", "err");
+    state.busy = true; $("b-wishes").disabled = true; say(m, "Guardando…", "");
+    try {
+      await state.db.doc("wishes/" + state.sess.id).set({ items: items, updatedAt: Date.now() });
+      state.dirty = false; say(m, "Listo, tus 3 opciones quedaron guardadas.", "ok");
+    } catch (e) { say(m, errText(e), "err"); }
+    finally { state.busy = false; var b = $("b-wishes"); if (b) b.disabled = false; }
+  }
+
+  /* ---------- data ---------- */
+  function checkSession(fromCache) {
+    if (!state.sess || fromCache || !state.loaded.p) return;
+    var p = state.players[state.sess.id];
+    if (!p || p.pin !== state.sess.h) logout();
+  }
+  function onErr() { state.failed = true; renderStatus(); }
+  function subscribe() {
+    var db = state.db;
+    setTimeout(function () {
+      if (!(state.loaded.p && state.loaded.w && state.loaded.d)) { state.failed = true; renderStatus(); }
+    }, 10000);
+    db.collection("players").onSnapshot(function (s) {
+      var m = {}; s.docs.forEach(function (d) { m[d.id] = d.data(); });
+      state.players = m;
+      if (!s.metadata.fromCache) { state.loaded.p = true; if (state.loaded.w && state.loaded.d) state.failed = false; }
+      checkSession(s.metadata.fromCache);
+      renderStatus(); renderSecret(); renderFamily(); renderOwner();
+    }, onErr);
+    db.collection("wishes").onSnapshot(function (s) {
+      var m = {}; s.docs.forEach(function (d) { m[d.id] = d.data(); });
+      state.wishes = m;
+      if (!s.metadata.fromCache) state.loaded.w = true;
+      fillWishes(); renderSecret(); renderFamily(); renderOwner();
+    }, onErr);
+    db.doc("draw/main").onSnapshot(function (s) {
+      state.draw = s.exists ? s.data() : null;
+      if (!s.metadata.fromCache) { state.loaded.d = true; if (state.loaded.p && state.loaded.w) state.failed = false; }
+      renderStatus(); renderSecret(); renderOwner(); renderAuth();
+    }, onErr);
+  }
+
+  /* ---------- organizador (inicio de sesión con correo) ---------- */
+  function renderAdminBox() {
+    var box = $("c-adminbox");
+    if (!state.auth) { box.replaceChildren(); return; }
+    box.replaceChildren();
+    if (state.isOwner) {
+      box.append(h("button", { class: "adminlink", type: "button", text: "Salir del modo organizador", onclick: function () { state.auth.signOut(); } }));
+      return;
+    }
+    if (!state.showAdmin) {
+      box.append(h("div", { style: "text-align:center" }, h("button", { class: "adminlink", type: "button", text: "Soy el organizador", onclick: function () { state.showAdmin = true; renderAdminBox(); } })));
+      return;
+    }
+    box.append(h("div", { class: "card" },
+      h("h2", { text: "Organizador" }),
+      h("form", { novalidate: true, onsubmit: async function (ev) {
+        ev.preventDefault();
+        var m = $("m-admin");
+        try { say(m, "Entrando…", ""); await state.auth.signInWithEmailAndPassword($("in-mail").value.trim(), $("in-pass").value); }
+        catch (e) { say(m, "Correo o contraseña incorrectos.", "err"); }
+      } },
+        h("div", { class: "field" }, h("label", { for: "in-mail", text: "Correo" }), h("input", { id: "in-mail", type: "email", autocomplete: "username" })),
+        h("div", { class: "field" }, h("label", { for: "in-pass", text: "Contraseña" }), h("input", { id: "in-pass", type: "password", autocomplete: "current-password" })),
+        h("button", { class: "btn", type: "submit", text: "Entrar" }),
+        h("p", { id: "m-admin", class: "msg", "aria-live": "polite" }))));
+  }
+
+  function init() {
+    var cfg = window.FIREBASE_CONFIG, admin = window.ADMIN_UID;
+    if (!cfg || !cfg.projectId || /PEGA/.test(cfg.projectId + cfg.apiKey)) { state.noDb = true; renderStatus(); return; }
+    try {
+      firebase.initializeApp(cfg);
+      state.db = firebase.firestore();
+      state.auth = firebase.auth();
+    } catch (e) { state.noDb = true; renderStatus(); return; }
+    state.auth.onAuthStateChanged(function (u) {
+      state.isOwner = !!(u && admin && u.uid === admin);
+      renderAdminBox(); renderOwner();
+    });
+    renderAuth(); renderAdminBox();
+    subscribe();
+  }
+
+  state.sess = loadSess();
+  countdown(); lights(); snow(); renderAll();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(lights, 200); });
+  init();
+})();
+</script>
+<style>
+.music { position: fixed; z-index: 20; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 2px solid var(--gold); background: rgba(13, 38, 30, .92); color: var(--cream); font: 800 .9rem var(--font-body); cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.music:hover { background: var(--pine-hi); }
+.music:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.music svg { width: 18px; height: 18px; fill: var(--gold); flex: none; }
+.music[aria-pressed="true"] { background: var(--red); border-color: var(--gold); }
+.music[aria-pressed="true"] svg { fill: var(--cream); }
+</style>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Activar música navideña">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h8V3z"/></svg>
+  <span id="music-t">Música</span>
+</button>
+<script>
+(function () {
+  "use strict";
+  /* Jingle Bells (1857, dominio público), sintetizada con Web Audio como caja de música. */
+  var F = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.0 };
+  var M = [
+    "E1","E1","E2","E1","E1","E2","E1","G1","C1.5","D.5","E4",
+    "F1","F1","F1.5","F.5","F1","E1","E1","E.5","E.5","E1","D1","D1","E1","D2","G2",
+    "E1","E1","E2","E1","E1","E2","E1","G1","C1.5","D.5","E4",
+    "F1","F1","F1.5","F.5","F1","E1","E1","E.5","E.5","G1","G1","F1","D1","C4"
+  ].map(function (s) { return [F[s[0]], parseFloat(s.slice(1))]; });
+  var BEAT = 0.42, ctx = null, master = null, timer = null, on = false;
+  function note(freq, t, dur) {
+    [[1, 0.5], [2, 0.14]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = freq * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(p[1], t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(dur + 0.5, 1.8));
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 2);
+    });
+  }
+  function loop() {
+    if (!on) return;
+    var t = ctx.currentTime + 0.1, total = 0;
+    M.forEach(function (n) { note(n[0], t + total * BEAT, n[1] * BEAT); total += n[1]; });
+    timer = setTimeout(loop, (total * BEAT + 1.2) * 1000);
+  }
+  function setUi() {
+    var b = document.getElementById("music");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", on ? "Silenciar música navideña" : "Activar música navideña");
+    document.getElementById("music-t").textContent = on ? "Música activada" : "Música";
+  }
+  document.getElementById("music").addEventListener("click", function () {
+    try {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+      }
+      if (on) { on = false; clearTimeout(timer); master.gain.cancelScheduledValues(0); ctx.suspend(); }
+      else { on = true; ctx.resume(); loop(); }
+    } catch (e) { on = false; }
+    setUi();
+  });
+})();
+</script>
+</body>
+</html>
